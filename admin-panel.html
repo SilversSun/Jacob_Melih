@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Панель администратора - Ресторан "Вкус жизни"</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body { 
+            font-family: Arial, sans-serif; 
+            background: #ffffff; 
+            color: #000000; 
+        }
+        
+        .header {
+            border-bottom: 2px solid #000000;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: #ffffff;
+            z-index: 1000;
+        }
+        
+        .header h1 {
+            margin: 0;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .logout-btn {
+            padding: 8px 16px;
+            border: 2px solid #000000;
+            background: #ffffff;
+            color: #000000;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .logout-btn:hover {
+            background: #000000;
+            color: #ffffff;
+        }
+        
+        .admin-content {
+            padding: 100px 20px 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .welcome-section {
+            border: 2px solid #000000;
+            padding: 30px;
+            margin-bottom: 30px;
+            text-align: center;
+            background: #f0f0f0;
+        }
+        
+        .role-panel {
+            border: 2px solid #000000;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .role-panel h2 {
+            border-bottom: 1px solid #000000;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .panel-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .panel-btn {
+            padding: 15px;
+            border: 1px solid #000000;
+            background: #ffffff;
+            color: #000000;
+            cursor: pointer;
+            text-align: left;
+            font-weight: bold;
+        }
+        
+        .panel-btn:hover {
+            background: #000000;
+            color: #ffffff;
+        }
+        
+        .common-panel {
+            border: 2px solid #000000;
+            padding: 25px;
+            margin-top: 40px;
+        }
+        
+        .quick-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .stat-card {
+            border: 1px solid #000000;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .activity-section {
+            border: 2px solid #000000;
+            padding: 25px;
+            margin-top: 40px;
+        }
+        
+        .activity-list {
+            margin-top: 20px;
+        }
+        
+        .activity-item {
+            border: 1px solid #000000;
+            padding: 15px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .activity-time {
+            margin-left: auto;
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+        
+        .modal-content {
+            background: #ffffff;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            border: 2px solid #000000;
+        }
+        
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+        
+        .modal-btn {
+            padding: 10px 20px;
+            border: 1px solid #000000;
+            background: #ffffff;
+            color: #000000;
+            cursor: pointer;
+        }
+        
+        .modal-btn:hover {
+            background: #000000;
+            color: #ffffff;
+        }
+        
+        .back-link { 
+            margin-bottom: 20px; 
+        }
+        
+        .back-link a { 
+            color: #000000; 
+            text-decoration: underline; 
+            cursor: pointer; 
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                padding: 15px;
+                gap: 15px;
+            }
+            
+            .admin-content {
+                padding: 150px 15px 15px;
+            }
+            
+            .panel-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .quick-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>ПАНЕЛЬ УПРАВЛЕНИЯ РЕСТОРАНОМ</h1>
+        <div class="user-info">
+            <span id="currentUser">Администратор</span>
+            <button class="logout-btn" onclick="logout()">ВЫЙТИ ИЗ СИСТЕМЫ</button>
+        </div>
+    </div>
+    
+    <div class="admin-content">
+        <div class="back-link">
+            <a onclick="window.location.href='index.html'">← На главную</a>
+        </div>
+        
+        <div class="welcome-section">
+            <h2>ДОБРО ПОЖАЛОВАТЬ В СИСТЕМУ УПРАВЛЕНИЯ</h2>
+            <p id="currentDateTime">15 декабря 2024, 14:30</p>
+        </div>
+        
+        <!-- Для Директора -->
+        <div id="directorPanel" class="role-panel" style="display: block;">
+            <h2>ПАНЕЛЬ ДИРЕКТОРА</h2>
+            <div class="panel-grid">
+                <button class="panel-btn" onclick="viewCustomers()">
+                    Просмотр клиентской базы
+                </button>
+                <button class="panel-btn" onclick="manageUsers()">
+                    Управление пользователями
+                </button>
+                <button class="panel-btn" onclick="viewReports()">
+                    Финансовая отчетность
+                </button>
+                <button class="panel-btn" onclick="viewAnalytics()">
+                    Аналитика бизнеса
+                </button>
+                <button class="panel-btn" onclick="manageInventory()">
+                    Управление запасами
+                </button>
+                <button class="panel-btn" onclick="systemSettings()">
+                    Настройки системы
+                </button>
+            </div>
+        </div>
+        
+        <!-- Для Управляющего -->
+        <div id="managerPanel" class="role-panel" style="display: none;">
+            <h2>ПАНЕЛЬ УПРАВЛЯЮЩЕГО</h2>
+            <div class="panel-grid">
+                <button class="panel-btn" onclick="manageSchedule()">
+                    Управление расписанием
+                </button>
+                <button class="panel-btn" onclick="viewStaff()">
+                    Просмотр персонала
+                </button>
+                <button class="panel-btn" onclick="manageOrders()">
+                    Управление заказами
+                </button>
+                <button class="panel-btn" onclick="viewTables()">
+                    Управление столиками
+                </button>
+                <button class="panel-btn" onclick="staffReports()">
+                    Отчеты по персоналу
+                </button>
+                <button class="panel-btn" onclick="shiftManagement()">
+                    Управление сменами
+                </button>
+            </div>
+        </div>
+        
+        <!-- Для Администратора -->
+        <div id="adminPanel" class="role-panel" style="display: none;">
+            <h2>ПАНЕЛЬ АДМИНИСТРАТОРА</h2>
+            <div class="panel-grid">
+                <button class="panel-btn" onclick="manageCustomers()">
+                    Управление клиентской базой
+                </button>
+                <button class="panel-btn" onclick="manageReservations()">
+                    Управление бронированиями
+                </button>
+                <button class="panel-btn" onclick="manageMenu()">
+                    Управление меню
+                </button>
+                <button class="panel-btn" onclick="managePromotions()">
+                    Управление акциями
+                </button>
+                <button class="panel-btn" onclick="viewFeedback()">
+                    Отзывы и рейтинги
+                </button>
+                <button class="panel-btn" onclick="backupSystem()">
+                    Резервное копирование
+                </button>
+            </div>
+        </div>
+        
+        <!-- Общие функции -->
+        <div class="common-panel">
+            <h2>БЫСТРЫЙ ДОСТУП</h2>
+            <div class="panel-grid">
+                <button class="panel-btn" onclick="viewTodayReservations()">
+                    Бронирования на сегодня
+                </button>
+                <button class="panel-btn" onclick="viewActiveOrders()">
+                    Активные заказы
+                </button>
+                <button class="panel-btn" onclick="viewStatistics()">
+                    Статистика
+                </button>
+                <button class="panel-btn" onclick="viewNotifications()">
+                    Уведомления
+                </button>
+                <button class="panel-btn" onclick="quickReport()">
+                    Быстрый отчет
+                </button>
+                <button class="panel-btn" onclick="systemMonitor()">
+                    Мониторинг системы
+                </button>
+            </div>
+            
+            <div class="quick-stats" id="quickStats">
+                <div class="stat-card">
+                    <div class="stat-label">Клиентов сегодня</div>
+                    <div class="stat-number" id="todayCustomers">127</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Заказов сегодня</div>
+                    <div class="stat-number" id="todayOrders">89</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Бронирований</div>
+                    <div class="stat-number" id="todayReservations">34</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Выручка</div>
+                    <div class="stat-number" id="todayRevenue">156 430 ₽</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Недавняя активность -->
+        <div class="activity-section">
+            <h2>НЕДАВНЯЯ АКТИВНОСТЬ</h2>
+            <div class="activity-list" id="activityList">
+                <div class="activity-item">
+                    <div style="font-size: 20px;">📋</div>
+                    <div style="flex: 1;">
+                        <h4>Система запущена</h4>
+                        <p>Добро пожаловать в панель управления</p>
+                    </div>
+                    <div class="activity-time">Только что</div>
+                </div>
+                <div class="activity-item">
+                    <div style="font-size: 20px;">👤</div>
+                    <div style="flex: 1;">
+                        <h4>Новый клиент</h4>
+                        <p>Иван Иванов добавлен в базу</p>
+                    </div>
+                    <div class="activity-time">10 мин назад</div>
+                </div>
+                <div class="activity-item">
+                    <div style="font-size: 20px;">💳</div>
+                    <div style="flex: 1;">
+                        <h4>Заказ выполнен</h4>
+                        <p>Заказ №4567 на сумму 5 230 ₽</p>
+                    </div>
+                    <div class="activity-time">30 мин назад</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Модальное окно -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <h3 id="modalTitle">Уведомление</h3>
+            <div id="modalContent" style="margin: 20px 0;">Содержимое модального окна</div>
+            <div class="modal-buttons">
+                <button class="modal-btn" onclick="closeModal()">Закрыть</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function logout() {
+            if(confirm("Вы уверены, что хотите выйти?")) {
+                window.location.href = "index.html";
+            }
+        }
+        
+        function viewCustomers() {
+            alert("Просмотр клиентской базы");
+        }
+        
+        function manageUsers() {
+            alert("Управление пользователями");
+        }
+        
+        function viewReports() {
+            alert("Финансовая отчетность");
+        }
+        
+        function viewAnalytics() {
+            alert("Аналитика бизнеса");
+        }
+        
+        function manageInventory() {
+            alert("Управление запасами");
+        }
+        
+        function systemSettings() {
+            alert("Настройки системы");
+        }
+        
+        function manageSchedule() {
+            alert("Управление расписанием");
+        }
+        
+        function viewStaff() {
+            alert("Просмотр персонала");
+        }
+        
+        function manageOrders() {
+            alert("Управление заказами");
+        }
+        
+        function viewTables() {
+            alert("Управление столиками");
+        }
+        
+        function staffReports() {
+            alert("Отчеты по персоналу");
+        }
+        
+        function shiftManagement() {
+            alert("Управление сменами");
+        }
+        
+        function manageCustomers() {
+            alert("Управление клиентской базой");
+        }
+        
+        function manageReservations() {
+            alert("Управление бронированиями");
+        }
+        
+        function manageMenu() {
+            alert("Управление меню");
+        }
+        
+        function managePromotions() {
+            alert("Управление акциями");
+        }
+        
+        function viewFeedback() {
+            alert("Отзывы и рейтинги");
+        }
+        
+        function backupSystem() {
+            alert("Резервное копирование");
+        }
+        
+        function viewTodayReservations() {
+            alert("Бронирования на сегодня");
+        }
+        
+        function viewActiveOrders() {
+            alert("Активные заказы");
+        }
+        
+        function viewStatistics() {
+            alert("Статистика");
+        }
+        
+        function viewNotifications() {
+            alert("Уведомления");
+        }
+        
+        function quickReport() {
+            alert("Быстрый отчет");
+        }
+        
+        function systemMonitor() {
+            alert("Мониторинг системы");
+        }
+        
+        function showModal(title, content) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalContent').innerHTML = content;
+            document.getElementById('modal').style.display = 'flex';
+        }
+        
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+        
+        // Обновление даты и времени
+        function updateDateTime() {
+            const now = new Date();
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            };
+            document.getElementById('currentDateTime').textContent = 
+                now.toLocaleDateString('ru-RU', options);
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            updateDateTime();
+            setInterval(updateDateTime, 60000);
+            
+            // Определение роли пользователя (для демонстрации)
+            const urlParams = new URLSearchParams(window.location.search);
+            const role = urlParams.get('role') || 'director';
+            
+            document.getElementById('directorPanel').style.display = 'none';
+            document.getElementById('managerPanel').style.display = 'none';
+            document.getElementById('adminPanel').style.display = 'none';
+            
+            if(role === 'director') {
+                document.getElementById('directorPanel').style.display = 'block';
+                document.getElementById('currentUser').textContent = 'Директор';
+            } else if(role === 'manager') {
+                document.getElementById('managerPanel').style.display = 'block';
+                document.getElementById('currentUser').textContent = 'Управляющий';
+            } else if(role === 'admin') {
+                document.getElementById('adminPanel').style.display = 'block';
+                document.getElementById('currentUser').textContent = 'Администратор';
+            }
+        });
+    </script>
+</body>
+</html>

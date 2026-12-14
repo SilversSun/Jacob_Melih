@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Вход в систему - Ресторан "Вкус жизни"</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body { 
+            font-family: Arial, sans-serif; 
+            max-width: 600px; 
+            margin: 30px auto; 
+            background: #ffffff; 
+            color: #000000; 
+            padding: 0 20px;
+        }
+        
+        .back-link { 
+            margin-bottom: 20px; 
+        }
+        
+        .back-link a { 
+            color: #000000; 
+            text-decoration: underline; 
+            cursor: pointer; 
+        }
+        
+        h1 { 
+            border-bottom: 2px solid #000000; 
+            padding-bottom: 10px; 
+            margin-bottom: 30px;
+        }
+        
+        .form-group { 
+            margin: 25px 0; 
+        }
+        
+        label { 
+            display: block; 
+            margin-bottom: 8px; 
+            font-weight: bold; 
+        }
+        
+        input { 
+            width: 100%; 
+            padding: 12px; 
+            border: 1px solid #000000; 
+            background: #ffffff; 
+            color: #000000; 
+            box-sizing: border-box; 
+        }
+        
+        input:focus { 
+            outline: none; 
+            border: 2px solid #000000; 
+        }
+        
+        .buttons { 
+            margin-top: 40px; 
+            text-align: right; 
+        }
+        
+        button { 
+            padding: 12px 24px; 
+            margin-left: 10px; 
+            border: 2px solid #000000; 
+            background: #ffffff; 
+            color: #000000; 
+            cursor: pointer; 
+            font-weight: bold;
+        }
+        
+        button:hover { 
+            background: #000000; 
+            color: #ffffff; 
+        }
+        
+        .credential {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .credential:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+        
+        .role {
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .links {
+            margin-top: 30px;
+            text-align: center;
+        }
+        
+        .links a {
+            color: #000000;
+            text-decoration: underline;
+            margin: 0 10px;
+        }
+        
+        .test-accounts {
+            margin-top: 40px;
+            background: #f5f5f5;
+            padding: 20px;
+            border: 1px solid #ddd;
+        }
+        
+        .test-accounts h3 {
+            margin-bottom: 15px;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 10px;
+        }
+        
+        .account {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .account:last-child {
+            border-bottom: none;
+        }
+        
+        .account strong {
+            color: #000;
+        }
+        
+        .account small {
+            color: #666;
+        }
+        
+        .message {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+            display: none;
+        }
+        
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 20px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="back-link">
+        <a onclick="window.location.href='index.html'">← На главную</a>
+    </div>
+    
+    <h1>ВХОД В СИСТЕМУ УПРАВЛЕНИЯ</h1>
+    
+    <div id="message" class="message"></div>
+    <div id="loading" class="loading">Загрузка...</div>
+    
+    <form id="loginForm">
+        <div class="form-group">
+            <label>Имя пользователя</label>
+            <input type="text" id="username" placeholder="Введите имя пользователя" required>
+        </div>
+        
+        <div class="form-group">
+            <label>Пароль</label>
+            <input type="password" id="password" placeholder="Введите пароль" required>
+        </div>
+        
+        <div class="buttons">
+            <button type="button" onclick="window.location.href='register.html'">РЕГИСТРАЦИЯ</button>
+            <button type="submit">ВОЙТИ В СИСТЕМУ</button>
+        </div>
+    </form>
+    
+    <div class="links">
+        <a href="register.html">Создать новую учетную запись</a> | 
+        <a href="#" onclick="alert('Функция восстановления пароля временно недоступна')">Забыли пароль?</a>
+    </div>
+    
+    <div class="test-accounts">
+        <h3>👑 Тестовые учетные записи:</h3>
+        <div class="account">
+            <strong>superadmin / superadmin123</strong> <small>(Супер администратор)</small>
+        </div>
+        <div class="account">
+            <strong>admin / admin123</strong> <small>(Администратор)</small>
+        </div>
+        <div class="account">
+            <strong>director / director123</strong> <small>(Директор)</small>
+        </div>
+        <div class="account">
+            <strong>manager / manager123</strong> <small>(Менеджер)</small>
+        </div>
+        <div class="account">
+            <strong>client1 / client123</strong> <small>(Клиент)</small>
+        </div>
+        <div class="account">
+            <strong>employee1 / employee123</strong> <small>(Сотрудник)</small>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('loginForm');
+            const usernameInput = document.getElementById('username');
+            const passwordInput = document.getElementById('password');
+            const messageDiv = document.getElementById('message');
+            const loadingDiv = document.getElementById('loading');
+            
+            // Автозаполнение для демонстрации
+            usernameInput.value = 'superadmin';
+            passwordInput.value = 'superadmin123';
+            
+            function showMessage(type, text) {
+                messageDiv.className = 'message ' + type;
+                messageDiv.innerHTML = text;
+                messageDiv.style.display = 'block';
+                
+                if (type === 'success') {
+                    setTimeout(() => {
+                        messageDiv.style.display = 'none';
+                    }, 3000);
+                }
+            }
+            
+            function showLoading(show) {
+                loadingDiv.style.display = show ? 'block' : 'none';
+            }
+            
+            function redirectBasedOnRole(role) {
+                console.log('Роль пользователя:', role);
+                
+                // Перенаправление в зависимости от роли
+                setTimeout(() => {
+                    if (role === 'superadmin') {
+                        window.location.href = 'superadmin-panel.html';
+                    } else if (role === 'administrator' || role === 'director' || role === 'manager') {
+                        window.location.href = 'admin-panel.html';
+                    } else if (role === 'employee') {
+                        window.location.href = 'employee-panel.html';
+                    } else {
+                        window.location.href = 'user-panel.html';
+                    }
+                }, 1500);
+            }
+            
+            form.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const username = usernameInput.value.trim();
+                const password = passwordInput.value;
+                
+                if (!username || !password) {
+                    showMessage('error', 'Заполните имя пользователя и пароль');
+                    return;
+                }
+                
+                try {
+                    showLoading(true);
+                    
+                    // Отправляем запрос к API сервера
+                    const response = await fetch('http://localhost:3000/api/login', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            username: username,
+                            password: password
+                        })
+                    });
+                    
+                    const data = await response.json();
+                    
+                    showLoading(false);
+                    
+                    if (data.success) {
+                        showMessage('success', '✅ Вход выполнен успешно!');
+                        
+                        // Сохраняем данные пользователя в localStorage
+                        localStorage.setItem('currentUser', JSON.stringify(data));
+                        
+                        // Перенаправляем в зависимости от роли
+                        redirectBasedOnRole(data.role);
+                    } else {
+                        showMessage('error', '❌ ' + (data.error || 'Ошибка входа'));
+                    }
+                    
+                } catch (error) {
+                    showLoading(false);
+                    console.error('Ошибка:', error);
+                    
+                    // Если сервер не отвечает, показываем тестовые данные
+                    showMessage('error', 'Сервер не отвечает. Проверьте, запущен ли server.js на порту 3000');
+                    
+                    // Локальная проверка для демонстрации (если сервер не доступен)
+                    const testAccounts = {
+                        'superadmin': { password: 'superadmin123', role: 'superadmin' },
+                        'admin': { password: 'admin123', role: 'administrator' },
+                        'director': { password: 'director123', role: 'director' },
+                        'manager': { password: 'manager123', role: 'manager' },
+                        'client1': { password: 'client123', role: 'customer' },
+                        'employee1': { password: 'employee123', role: 'employee' },
+                        'client2': { password: 'client123', role: 'customer' },
+                        'employee2': { password: 'employee123', role: 'employee' }
+                    };
+                    
+                    if (testAccounts[username] && testAccounts[username].password === password) {
+                        showMessage('success', '✅ Вход выполнен (локальная проверка)');
+                        
+                        const userData = {
+                            id: 1,
+                            username: username,
+                            full_name: username === 'superadmin' ? 'Супер Администратор' : 'Тестовый пользователь',
+                            email: username + '@restaurant.com',
+                            phone: '+7 (999) 000-00-00',
+                            role: testAccounts[username].role,
+                            is_active: 1,
+                            created_at: new Date().toISOString()
+                        };
+                        
+                        localStorage.setItem('currentUser', JSON.stringify(userData));
+                        
+                        redirectBasedOnRole(testAccounts[username].role);
+                    } else {
+                        showMessage('error', '❌ Неверное имя пользователя или пароль');
+                    }
+                }
+            });
+            
+            // Проверяем, авторизован ли пользователь
+            const currentUser = localStorage.getItem('currentUser');
+            if (currentUser) {
+                const user = JSON.parse(currentUser);
+                showMessage('info', `Вы уже авторизованы как ${user.username} (${user.role}). <a href="#" onclick="localStorage.removeItem(\'currentUser\'); location.reload();">Выйти</a>`);
+                
+                // Предлагаем перейти в панель управления
+                setTimeout(() => {
+                    redirectBasedOnRole(user.role);
+                }, 2000);
+            }
+        });
+        
+        // Функция для быстрого входа (для тестирования)
+        function quickLogin(username) {
+            document.getElementById('username').value = username;
+            document.getElementById('password').value = username + '123';
+            document.getElementById('loginForm').dispatchEvent(new Event('submit'));
+        }
+    </script>
+    
+    <!-- Кнопки быстрого доступа для тестирования (можно скрыть в продакшене) -->
+    <div style="margin-top: 20px; text-align: center; padding: 10px; background: #f0f0f0; border-radius: 5px;">
+        <small>Быстрый вход:</small>
+        <button style="margin: 2px; padding: 5px 10px; font-size: 12px;" onclick="quickLogin('superadmin')">👑 Суперадмин</button>
+        <button style="margin: 2px; padding: 5px 10px; font-size: 12px;" onclick="quickLogin('admin')">🏢 Админ</button>
+        <button style="margin: 2px; padding: 5px 10px; font-size: 12px;" onclick="quickLogin('client1')">👤 Клиент</button>
+    </div>
+</body>
+</html>
